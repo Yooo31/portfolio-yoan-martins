@@ -62,7 +62,7 @@
     "lint-staged": "^17.6.1",
     "postcss": "^8.5.33",
     "prettier": "^3.10.1",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.1",
     "serve": "^14.2.8",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
