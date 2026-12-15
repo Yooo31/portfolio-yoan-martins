@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useScroll, useSpring } from "motion/react"
+import { motion, useMotionValue, useScroll, useSpring } from "motion/react"
 import { useReducedMotionSafe } from "@/components/motion/use-reduced-motion"
 import { useRef } from "react"
 
@@ -29,6 +29,9 @@ export function Steps() {
   const reduce = useReducedMotionSafe()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 55%"] })
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 25 })
+  // Toujours une MotionValue : `pathLength` n'accepte plus l'union `number | MotionValue<number>`
+  const full = useMotionValue(1)
+  const pathLength = reduce ? full : progress
 
   return (
     <div ref={ref} className="relative">
@@ -51,7 +54,7 @@ export function Steps() {
           stroke="var(--tp-terracotta)"
           strokeWidth="2.5"
           strokeDasharray="10 8"
-          style={{ pathLength: reduce ? 1 : progress }}
+          style={{ pathLength }}
         />
       </svg>
       {/* Fil vertical (mobile) */}
@@ -67,7 +70,7 @@ export function Steps() {
           d="M8 0 L8 1000"
           stroke="var(--tp-terracotta)"
           strokeWidth="2.5"
-          style={{ pathLength: reduce ? 1 : progress }}
+          style={{ pathLength }}
         />
       </svg>
 
